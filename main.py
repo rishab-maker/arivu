@@ -14,24 +14,11 @@ Prerequisites:
 import os
 import sys
 
-# ── Guard: model must exist before importing Vosk-dependent modules ─────────
-from config import MODEL_PATH, ACTIVATION_SOUND
-if not os.path.isdir(MODEL_PATH):
-    print("=" * 60)
-    print("ERROR: Vosk model not found.")
-    print(f"Expected directory: {MODEL_PATH}")
-    print()
-    print("Download with:")
-    print("  wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip")
-    print("  unzip vosk-model-small-en-us-0.15.zip")
-    print("  mv vosk-model-small-en-us-0.15 model")
-    print("=" * 60)
-    sys.exit(1)
-
+import os
+from config import ACTIVATION_SOUND
 from audio      import generate_chime, play_sound_async
-from listener   import AudioListener
-from wake_word  import WakeWordDetector
-from recognizer import CommandRecognizer
+import commands
+import time
 import commands
 
 
@@ -46,19 +33,10 @@ BANNER = """
 
 def main() -> None:
     print(BANNER)
-
     # Generate activation chime if it doesn't exist yet
     if not os.path.isfile(ACTIVATION_SOUND):
         print("[main] Generating activation chime…")
         generate_chime(ACTIVATION_SOUND)
-
-    # Start shared microphone listener
-    listener = AudioListener()
-    listener.start()
-
-    # Load speech models (shared; loading once is faster)
-    wake_detector = WakeWordDetector(listener)
-    recognizer    = CommandRecognizer(listener)
 
     # ── Start Web UI Server ──────────────────────────────────────────────────
     import threading
@@ -104,27 +82,9 @@ def main() -> None:
 
     try:
         while True:
-            # Step 1 – wait for wake word (blocks until 'Jarvis' is heard)
-            wake_detector.listen_for_wake()
-
-            # Step 2 – Silent confirm
-            print("\n🔵 Arivu activated! (Listening for command...)\n")
-
-            # Step 3 – capture command
-            text = recognizer.capture_command()
-
-            if not text:
-                continue
-
-            # Step 4 – execute command
-            matched, res = commands.execute(text)
-            if res:
-                print(f"[Arivu] {res}")
-            print("\n[main] Waiting for next command...\n")
-
+            time.sleep(1) # Main thread sleeps, keeping background daemons alive
     except KeyboardInterrupt:
         print("\n[main] Interrupted. Shutting down Arivu…")
-        listener.stop()
         sys.exit(0)
 
 
