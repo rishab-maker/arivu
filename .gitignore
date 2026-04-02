@@ -1,0 +1,18 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jarvis Specific
+model/
+jarvis_apps/
+*.wav
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flask
+.env
+instance/

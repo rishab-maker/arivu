@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arivu - AI Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <!-- Font Awesome for eye icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ── Sidebar Rail ── -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-mini"><img src="/static/assets/logo.jpg" alt="Arivu Logo" class="logo-icon"></div>
+                <nav class="sidebar-nav">
+                    <button id="newChatBtn" title="New Session"><i class="fas fa-plus"></i></button>
+                    <button id="githubConfigBtn" title="GitHub Protocol"><i class="fab fa-github"></i></button>
+                    <button id="telegramConfigBtn" title="Exosphere Link"><i class="fab fa-telegram-plane"></i></button>
+                </nav>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <button id="openSettingsBtn" title="System Settings"><i class="fas fa-cog"></i></button>
+                <div class="status-indicator online" title="Status: Active"></div>
+            </div>
+        </aside>
+
+        <!-- ── Main Chat ── -->
+        <main class="chat-area">
+            <header class="top-bar">
+                <div class="model-badge">ARIVU NEURAL INTERFACE</div>
+                <div class="safety-badge">⚡ Verification Recommended</div>
+                <div class="encryption">ENCRYPTED DATA STREAM [STABLE]</div>
+            </header>
+
+            <div class="messages" id="chatMessages">
+                <!-- Messages will be injected here -->
+                <div class="message ai">
+                    <div class="avatar"><img src="/static/assets/logo.jpg" alt="Arivu" class="logo-icon"></div>
+                    <div class="content">Systems online. All holograms functional. Welcome back, Rishab. How proceed?</div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="ACCESS SYSTEM COMMANDS..." rows="1"></textarea>
+                    <button id="sendBtn">➤</button>
+                </div>
+                <div class="footer-note">SECURITY CLEARANCE: LEVEL 7 - AUTHORIZED ONLY</div>
+            </div>
+        </main>
+
+        <!-- ── Background VFX ── -->
+        <div class="scanline"></div>
+        <div class="grid-overlay"></div>
+
+        <!-- ── Settings Modal ── -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">SYSTEM CONFIGURATION</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <!-- Tab Navigation -->
+                    <div class="modal-tabs">
+                        <button class="modal-tab active" data-tab="system">SYSTEM</button>
+                        <button class="modal-tab" data-tab="github">GITHUB</button>
+                        <button class="modal-tab" data-tab="telegram">TELEGRAM</button>
+                    </div>
+
+                    <!-- System Section -->
+                    <div id="systemSection" class="config-section">
+                        <div class="status-grid">
+                            <div class="status-item">
+                                <label>AI MODEL</label>
+                                <span>LLAMA 3.2</span>
+                            </div>
+                            <div class="status-item">
+                                <label>CORE</label>
+                                <span>RISHAB-MAKER</span>
+                            </div>
+                            <div class="status-item">
+                                <label>VERSION</label>
+                                <span>2.4.0-ETH</span>
+                            </div>
+                        </div>
+                        <div class="separator"></div>
+                        <button id="rebootCoreBtn" class="hud-btn-primary">REBOOT NEURAL CORE</button>
+                    </div>
+                    <!-- GitHub Section -->
+                    <div id="githubSection" class="config-section">
+                        <div class="input-group">
+                            <label>GITHUB PERSONAL ACCESS TOKEN</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx">
+                                <button type="button" id="toggleToken" class="toggle-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <small>Required for autonomous deployment and hosting.</small>
+                        </div>
+                        <div class="input-group">
+                            <label>GITHUB USERNAME</label>
+                            <input type="text" id="ghUser" placeholder="your-username">
+                        </div>
+                    </div>
+
+                    <!-- Telegram Section -->
+                    <div id="telegramSection" class="config-section" style="display: none;">
+                        <div class="input-group">
+                            <label>TELEGRAM BOT TOKEN</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="tgToken" placeholder="12345:ABCDE...">
+                                <button type="button" id="toggleTgToken" class="toggle-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <small>Obtain from @BotFather for remote control.</small>
+                        </div>
+                        <div class="input-group">
+                            <label>WHITELISTED USER ID</label>
+                            <input type="text" id="tgUser" placeholder="7812275444">
+                            <small>Your unique ID from @userinfobot.</small>
+                        </div>
+                    </div>
+
+                    <button id="saveConfigBtn">INITIALIZE PROTOCOL</button>
+                    <div id="configStatus"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>

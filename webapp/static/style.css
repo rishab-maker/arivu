@@ -1,0 +1,533 @@
+:root {
+    --bg-main: #0b0d0e;
+    --sidebar-bg: #16181b;
+    --card-bg: #21262d;
+    --accent-blue: #58a6ff;
+    --accent-white: #ffffff;
+    --text-primary: #e6edf3;
+    --text-secondary: #7d8590;
+    --border-dim: #30363d;
+    --msg-user: #21262d;
+    --msg-ai: transparent;
+    --shadow-pro: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+/* ── Container ── */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* ── Sidebar Rail ── */
+.sidebar {
+    width: 70px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-dim);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+}
+
+.sidebar-top, .sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.logo-mini {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.logo-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.sidebar button {
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.sidebar button:hover {
+    color: var(--accent-white);
+    background: rgba(255,255,255,0.05);
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.status-indicator.online {
+    background: #238636;
+    box-shadow: 0 0 10px rgba(35, 134, 54, 0.5);
+}
+
+/* ── Main Chat Area ── */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-main);
+    position: relative;
+}
+
+.top-bar {
+    height: 60px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-dim);
+    background: rgba(11, 13, 14, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 50;
+}
+
+.model-badge {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.safety-badge {
+    font-size: 0.7rem;
+    color: var(--accent-blue);
+    background: rgba(var(--accent-rgb), 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(var(--accent-rgb), 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.encryption {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+}
+
+/* ── Message Style ── */
+.message {
+    padding: 24px 15%;
+    display: flex;
+    gap: 25px;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.message.user {
+    background: rgba(33, 38, 45, 0.3);
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.ai .avatar {
+    background: var(--accent-blue);
+    color: var(--bg-main);
+}
+
+.user .avatar {
+    background: #6e7681;
+    color: #fff;
+}
+
+.content {
+    line-height: 1.6;
+    font-size: 1rem;
+    color: var(--text-primary);
+    max-width: 850px;
+    white-space: pre-wrap;
+}
+
+.content strong {
+    color: var(--accent-blue);
+}
+
+/* ── Code Blocks ── */
+.code-container {
+    margin: 20px 0;
+    background: #0d1117;
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.code-header {
+    background: #161b22;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-dim);
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.hud-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.hud-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.hud-btn:hover {
+    color: var(--accent-white);
+    background: rgba(255,255,255,0.05);
+}
+
+pre[class*="language-"] {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    font-size: 0.85rem !important;
+}
+
+/* ── Input System ── */
+.input-container {
+    padding: 20px 15%;
+    background: linear-gradient(transparent, var(--bg-main) 50%);
+}
+
+.input-wrapper {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 18px;
+    box-shadow: var(--shadow-pro);
+    transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--accent-blue);
+}
+
+textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    resize: none;
+    outline: none;
+    font-size: 1rem;
+    min-height: 24px;
+    max-height: 200px;
+    padding: 4px 0;
+}
+
+#sendBtn {
+    background: var(--accent-blue);
+    border: none;
+    color: var(--bg-main);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 15px;
+}
+
+.footer-note {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    margin-top: 12px;
+}
+
+/* ── Settings Modal ── */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border-dim);
+    width: 90%;
+    max-width: 440px;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-pro);
+    animation: modalSlide 0.3s ease-out;
+}
+
+@keyframes modalSlide {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--border-dim);
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+}
+
+.modal-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 4px;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+.modal-tab:hover {
+    color: var(--accent-white);
+}
+
+.modal-tab.active {
+    color: var(--accent-blue);
+}
+
+.modal-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-blue);
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.status-item span {
+    font-size: 0.9rem;
+    color: var(--accent-white);
+    font-weight: 500;
+}
+
+.hud-btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent-blue);
+    border: none;
+    color: var(--bg-main);
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.separator {
+    height: 1px;
+    background: var(--border-dim);
+    margin: 20px 0;
+}
+
+.modal-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent-white);
+}
+
+.close-modal {
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    width: 100%;
+    background: var(--bg-main);
+    border: 1px solid var(--border-dim);
+    padding: 10px 14px;
+    color: var(--text-primary);
+    border-radius: 6px;
+    outline: none;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+#saveConfigBtn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent-blue);
+    border: none;
+    color: var(--bg-main);
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#configStatus {
+    margin-top: 15px;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* ── Typing Indicator ── */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    align-items: center;
+}
+
+.typing-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    animation: typingPulse 1.2s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ── Hide Stark VFX ── */
+.scanline, .grid-overlay {
+    display: none;
+}
